@@ -30,3 +30,22 @@ Lisäyksen jälkeen kirjaudutaan ulos tai käynnistetään kone uudelleen.
 gsettings set org.gnome.desktop.session idle-delay 0
 ```
 >⚠️ Edellinen komento suoritetaan peruskäyttäjänä.
+
+3.Otetaan `curl`-komento käyttöön:
+```
+sudo apt install curl
+```
+
+4.Asennetaan Webmin-hallintasovellus
+Haetaan tarvittavat komponentit webimin-repositoriosta
+```
+curl -o webmin-setup-repo.sh https://raw.githubusercontent.com/webmin/webmin/master/webmin-setup-repo.sh
+sudo sh webmin-setup-repo.sh
+```
+
+5.Varsinainen asennus tehdään komennolla
+```
+sudo apt-get install --install-recommends webmin usermin
+```
+
+Asennuksen onnistuminen testataan selaimella url-osoitteessa `https://192.168.231.111:10000`. Webmin-palvelimella on sen itse myöntämä varmenne (certificate), minkä aitoutta selain ei pysty varmentamaan. Tästä syystä on erikseen sallittava sivustoon siirtyminen.
