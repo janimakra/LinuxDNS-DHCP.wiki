@@ -1,0 +1,12 @@
+# DNS-palvelun toimintaperiaate
+DNS (Domain Name Services) on globaali hajautettu tietokanta, jonka avulla verkkojen ja tietokoneiden nimet voidaan vaihtaa niiden IP-osoitteisiin nimikyselyjä tekemeällä. Järjestemän periaatekaavio on kuvattu alle:
+
+![alt](https://github.com/janimakra/LinuxDNS-DHCP/blob/main/docs/nettityyppei.drawio.png?raw=true)
+
+Koko palvelua ylläpitää 13 kpl identtisiä DNS-palvelimia, joiden ainoa tehtävä on ohjata nimikyselyitä tekevät tietokoneet kysymään tietoja seuraavan tason palvelimilta. Nämä palvelimet vastaavat verkkotunnustyypeistä, kuten com, biz, net, edu, org tai kansallisista verkoista kuten fi, se, tai uk. Nämä puolestaan taas välittävät kyselyt edelleen organisaatiotason nimipalvelimille. Erittäin suurissa organisaatioissa voi vielä olla organisaatioyksikkökohtaisia nimipalvelimia, kuten kuvan esimerkissä IBM:n organisaatiolla on EMEA (Europe Middle East Africa) organisaatioyksikkö, jolla on omat nimipalvelimet. Pienemmillä organisaatioilla ei välttämättä ole lainkaan omia nimipalvelimia, vaan ne ostavat palvelun omalta internet-operaattoriltaan.
+
+Työasema kysyy osoitetta aina ensin omalta DNS-palvelimelta. Nykyisin oma DNS-palvelin ohjaa kyselyn tarvittaessa eteenpäin oman operaattorin DNS-palvelimelle. Haettava tieto löytyy todennäköisesti operaattorin palvelimen välimuistista, koska joku toinen operaattorin asiakas on hakenut samaa tietoa. Jos tietoa ei löydy yhdestäkään forwarders-ketjun palvelimesta, kysely tehdään juuresta, joka palauttaa listan päätason (com) nimipalvelinten IP-osoitteista. Tämän perusteella sitten jatketaan eteenpäin, kunnes palvelimen omistajan DNS-palvelin löytyy ja palauttaa www-palvelimen osoitteen.
+
+Täydelliseen DNS-nimeen kuuluu koko polku koneen nimestä juureen. Tämä ns. FQDN-nimi (Fully Qualified Domain Name) on esimerkin tapauksessa `www.emea.ibm.com.`.
+
+> ⚠️ Microsoftin käyttöliittymissä FQDN saattaa vaatia viimeisen pisteen pois jättämisen. Samassa työkalussa voi olla tilanne, jossa joihinkin kenttiin, joiden nimessä on FQDN-lyhenne, nimi tulee juuren tunnistella ja joissakin se pitää jättää pois. Tilanne selviää kuitenkin lukemalla virheilmoitukset huolella.
