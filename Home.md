@@ -12,7 +12,7 @@ IP-osoite|`192.168.231.111/24`
 DNS-palvelimet|`10.66.0.2`
 Reititin|`192.168.231.2`
 
-Virtuaalikone toimii `vmnet2`-verkossa, jossa ei ole DNS-palvelua tai DHCP-palvelinta. Verkossa on NAT-palvelin, joka mahdollistaa internetink käyttämisen. Tämän konee tarkoitus on tuottaa nämä puuttuvat palvelut.
+Virtuaalikone toimii `vmnet2`-verkossa, jossa ei ole DNS-palvelua tai DHCP-palvelinta. Verkossa on NAT-palvelin, joka mahdollistaa internetink käyttämisen. Tämän koneen tarkoitus on tuottaa nämä puuttuvat palvelut.
 
 Asennuskieli on US-englanti, maa- ja näppäimistöasetukset Suomi.
 
